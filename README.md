@@ -1,5 +1,7 @@
 # Editlock MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-editlock-editlock-mcp-311bc029/badge.svg)](https://www.tensorblock.co/mcp/servers/github-editlock-editlock-mcp-311bc029)
+
 [Editlock](https://editlock.io) is video review and approval for editors. This MCP server lets Claude, ChatGPT and other AI apps read the client feedback on your cuts, so you can ask in plain words what still needs fixing.
 
 - **Endpoint:** `https://mcp.editlock.io/mcp`
