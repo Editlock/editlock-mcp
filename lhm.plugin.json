@@ -1,0 +1,208 @@
+{
+  "identifier": "editlock-editlock-mcp",
+  "name": "Editlock",
+  "version": "1.0.0",
+  "description": "Read timecoded client feedback on your videos, reply to comments, set review status and create share links.",
+  "author": "Editlock",
+  "authorUrl": "https://editlock.io",
+  "category": "productivity",
+  "cloudEndpoint": "https://mcp.editlock.io/mcp",
+  "homepage": "https://editlock.io/ai-connector/",
+  "icon": "https://editlock.io/android-chrome-192x192.png",
+  "tags": [
+    "video-review",
+    "video-feedback",
+    "video-editing",
+    "client-approval",
+    "collaboration"
+  ],
+  "tools": [
+    {
+      "name": "list_projects",
+      "description": "List the Editlock projects this user can see, newest activity first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_assets",
+      "description": "List review assets (videos, images, audio, links) in a project, plus its folders. Optionally scope to a folder, search by name, or filter by review status label.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "Project id from list_projects."
+          },
+          "folderId": {
+            "type": "string",
+            "description": "Folder id, or 'root' for assets not in any folder. Omit for the whole project."
+          },
+          "query": {
+            "type": "string",
+            "description": "Case-insensitive name search."
+          },
+          "status": {
+            "type": "string",
+            "description": "Only assets whose status label matches, e.g. 'Needs Review'."
+          }
+        },
+        "required": [
+          "projectId"
+        ]
+      }
+    },
+    {
+      "name": "get_asset",
+      "description": "Details for one asset: every version, its current review status, and the status options this workspace allows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "get_comments",
+      "description": "Review comments on one version of an asset (latest by default), sorted by timecode, with replies nested. Use this to summarise feedback or build an edit checklist.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Version number, e.g. 2 for V2. Omit for the latest."
+          },
+          "unresolvedOnly": {
+            "type": "boolean",
+            "description": "Only comments that are not marked done."
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "add_comment",
+      "description": "Post a comment (or a reply) on an asset as the signed-in user. Editlock labels it with the AI app's name (e.g. 'via Claude'). Defaults to the latest version.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "timecode": {
+            "type": "string",
+            "description": "Where in the video, e.g. '01:23' or '00:01:23'. Ignored for images and replies."
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "Comment id to reply to (from get_comments)."
+          },
+          "internal": {
+            "type": "boolean",
+            "description": "Team-only comment, hidden from clients on share links."
+          }
+        },
+        "required": [
+          "assetId",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "resolve_comment",
+      "description": "Mark a comment done (resolved: true) or reopen it (resolved: false).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "commentId": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assetId",
+          "commentId",
+          "resolved"
+        ]
+      }
+    },
+    {
+      "name": "set_status",
+      "description": "Change an asset's review status. Must be one of the workspace's existing statuses; this tool never creates new ones.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetId",
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "create_share_link",
+      "description": "Create a review link that lets people outside the workspace watch and comment on these assets. All assets must be in the same project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "name": {
+            "type": "string"
+          },
+          "allowDownload": {
+            "type": "boolean"
+          },
+          "allowComments": {
+            "type": "boolean"
+          },
+          "expiresInDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "assetIds"
+        ]
+      }
+    }
+  ]
+}
