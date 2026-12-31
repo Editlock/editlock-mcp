@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.editlock/editlock",
+  "title": "Editlock",
+  "description": "Read client feedback on your videos, reply, set review status and create share links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://editlock.io/ai-connector/",
+  "icons": [
+    {
+      "src": "https://editlock.io/android-chrome-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.editlock.io/mcp"
+    }
+  ]
+}
